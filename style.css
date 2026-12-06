@@ -1,7 +1,7 @@
 *,
 *::before,
 *::after {
-box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
@@ -26,11 +26,34 @@ img {
   padding-inline: 20px;
 }
 
+/* Cabecera (móvil) */
+.site-header {
+  position: relative;
+  z-index: 20;
+  background-color: #ffffff;
+}
+
 .header__inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding-block: 18px;
+}
+
+.menu-checkbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  cursor: pointer;
 }
 
 .nav,
@@ -38,21 +61,71 @@ img {
   display: none;
 }
 
-.menu-toggle {
-  background: transparent;
-  border: 0;
-  padding: 6px;
-  cursor: pointer;
+/* Despliegue del menú móvil con puro CSS */
+.menu-checkbox:checked ~ .nav {
+  display: block;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(45, 49, 77, 0.16);
+  z-index: 30;
 }
 
-/* Hero móvil */
+.menu-checkbox:checked ~ .nav .nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.menu-checkbox:checked ~ .nav .nav__list a {
+  color: #2d314d;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.menu-checkbox:checked ~ .nav .nav__list a:hover,
+.menu-checkbox:checked ~ .nav .nav__list a:focus-visible {
+  color: #31d35c;
+}
+
+/* Hero (móvil) */
 .hero {
   padding-bottom: 64px;
   text-align: center;
 }
 
+.hero__media {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden;
+  background-image: url("./images/bg-intro-mobile.svg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: cover;
+  padding-block: 16px 24px;
+  padding-inline: 16px;
+  margin-bottom: 24px;
+}
+
+.hero__media img {
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+  margin-top: 0;
+}
+
 .hero__title {
-  margin-top: 32px;
+  margin-top: 24px;
   margin-bottom: 16px;
   font-size: 2.25rem;
   line-height: 1.15;
@@ -242,4 +315,128 @@ img {
   margin: 0;
   font-size: 0.85rem;
   color: #9698a6;
+}
+
+/* Escritorio (desde 768px) */
+@media (min-width: 768px) {
+  .menu-toggle,
+  .menu-checkbox {
+    display: none;
+  }
+
+  .nav {
+    display: block;
+    position: static;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .header__cta {
+    display: inline-block;
+  }
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav__list a {
+    color: #6b6e7b;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .nav__list a:hover,
+  .nav__list a:focus-visible {
+    color: #2d314d;
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .hero__media {
+    order: 2;
+    background-image: none;
+    overflow: visible;
+    padding-inline: 0;
+    padding-block: 0;
+    margin-bottom: 0;
+  }
+
+  .hero__media img {
+    margin-top: 0;
+    max-width: 100%;
+  }
+
+  .hero__content {
+    order: 1;
+    text-align: left;
+  }
+
+  .features {
+    text-align: left;
+  }
+
+  .features__lead {
+    max-width: 600px;
+  }
+
+  .features__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .feature-card__icon {
+    margin-inline: 0;
+  }
+
+  .articles__title {
+    text-align: left;
+  }
+
+  .articles__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .site-footer {
+    text-align: left;
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-nav__list {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    column-gap: 40px;
+    row-gap: 12px;
+  }
+
+  .footer__meta {
+    text-align: right;
+  }
+}
+
+/* Pantallas amplias (desde 1024px) */
+@media (min-width: 1024px) {
+  .features__grid,
+  .articles__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
