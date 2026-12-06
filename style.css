@@ -58,12 +58,12 @@ img {
 
 .nav,
 .header__cta {
-  display: none;
+  display: none !important;
 }
 
 /* Despliegue del menú móvil con puro CSS */
 .menu-checkbox:checked ~ .nav {
-  display: block;
+  display: block !important;
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
@@ -317,15 +317,15 @@ img {
   color: #9698a6;
 }
 
-/* Escritorio (desde 768px) */
+/* Escritorio / portátil (desde 768px) */
 @media (min-width: 768px) {
   .menu-toggle,
   .menu-checkbox {
-    display: none;
+    display: none !important;
   }
 
   .nav {
-    display: block;
+    display: block !important;
     position: static;
     background: transparent;
     padding: 0;
@@ -333,7 +333,7 @@ img {
   }
 
   .header__cta {
-    display: inline-block;
+    display: inline-block !important;
   }
 
   .nav__list {
